@@ -1,0 +1,12 @@
+# DJANGO_STUDY/.dockerignore
+.env
+.git
+.gitignore
+.gitattributes
+__pycache__
+*.pyc
+*.pyo
+db.sqlite3
+media/
+staticfiles/
+*.md

@@ -1,0 +1,104 @@
+{% extends 'board/base.html' %}
+
+{% block title %}친구 정보 수정{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+
+      <div class="card">
+        <div class="card-header">
+          <h4 class="mb-0">친구 정보 수정</h4>
+        </div>
+        <div class="card-body">
+
+          <!-- enctype 반드시 추가! 파일 업로드 폼의 필수 속성 -->
+          <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- 제목 -->
+            <div class="mb-3">
+              <label for="id_title" class="form-label">이름</label>
+              <input type="text"
+                     name="name"
+                     id="id_name"
+                     class="form-control"
+                     value="{{ form.name.value }}">
+            </div>
+
+            <!-- 전화번호 -->
+            <div class="mb-3">
+              <label for="id_phone" class="form-label">전화번호</label>
+              <input type="text"
+                    name="phone"
+                    id="id_phone"
+                    class="form-control"
+                    value="{{ form.phone.value }}">
+            </div>
+            {% if form.phone.errors %}
+                <div class="text-danger small mt-1">
+                    {{ form.phone.errors }}
+                </div>
+            {% endif %}
+
+            <!-- 생일 -->
+            <div class="mb-3">
+              <label for="id_birthday" class="form-label">생일</label>
+              <input type="date"
+                    name="birthday"
+                    id="id_birthday"
+                    class="form-control"
+                    value="{{ friend.birthday|date:'Y-m-d' }}">
+            </div>
+
+            <!-- 주소 -->
+            <div class="mb-3">
+              <label for="id_address" class="form-label">주소</label>
+              <textarea name="address"
+                        id="id_address"
+                        class="form-control"
+                        rows="3">{{ form.address.value }}</textarea>
+            </div>
+
+            <!-- 이미지 첨부 -->
+            <div class="mb-3">
+              <label class="form-label">이미지</label>
+
+              <!-- 기존 이미지가 있으면 미리보기 표시 -->
+              {% if friend.photo %}
+              <div class="mb-2">
+                <img src="{{ friend.photo.url }}"
+                     alt="현재 이미지"
+                     class="img-thumbnail"
+                     style="max-height: 200px;">
+                <div class="form-text text-muted">현재 이미지</div>
+              </div>
+              {% endif %}
+
+              <!-- 이미지 교체 -->
+              <input type="file"
+                     name="photo"
+                     id="id_photo"
+                     class="form-control"
+                     accept="image/*">
+              <div class="form-text">
+                새 이미지를 선택하면 교체됩니다. 선택하지 않으면 기존 이미지가 유지됩니다.
+              </div>
+            </div>
+
+            <!-- 버튼 -->
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-primary">저장</button>
+              <a href="/friend/{{ friend.id }}" class="btn btn-secondary">취소</a>
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

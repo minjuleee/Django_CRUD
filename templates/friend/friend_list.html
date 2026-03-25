@@ -1,0 +1,52 @@
+{% extends 'board/base.html' %}
+
+{% load static %}
+
+{% block title %}친구 목록{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>📋 친구 목록</h2>
+    <a href="{% url 'friend_add' %}" class="btn btn-primary">
+        친구등록
+    </a>
+</div>
+
+{% comment %} 번호(pk)
+이름
+전화번호
+ 
+
+추가 조건
+ 
+이름은 클릭 가능한 링크여야 한다.
+이름 클릭 시 해당 친구의 상세 페이지로 이동해야 한다.
+목록 화면 상단 또는 하단에 친구 등록 버튼이 있어야 한다. {% endcomment %}
+
+<table class="table table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th style="width: 60px;">번호</th>
+            <th>이름</th>
+            <th style="width: 120px;">전화번호</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for friend in friends %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td><a href="/friend/{{ friend.id }}" class="text-decoration-none">{{ friend.name }}</a></td>
+            <td>{{ friend.phone }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4" class="text-center py-4 text-muted">
+                📭 친구목록이 없습니다.
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

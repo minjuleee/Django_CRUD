@@ -1,0 +1,45 @@
+{% extends 'board/base.html' %} 
+{% block title %}게시글 상세{% endblock %} 
+{% block content %}
+
+<div class="card">
+  <div class="card-header">
+    <h4 class="mb-0">{{ post.title }}</h4>
+  </div>
+
+  <div class="card-body">
+    <p class="text-muted mb-3">{{ post.created_at }}</p>
+    <hr />
+
+    <p>{{ post.content }}</p>
+
+    <!-- ✅ 이미지 출력 추가 -->
+    {% if post.image %}
+      <div class="mt-4">
+        <label class="form-label fw-bold"></label><br>
+        <img src="{{ post.image.url }}" alt="게시글 이미지" style="max-width: 400px; height: auto;">
+      </div>
+    {% endif %}
+
+    <!-- 기존 첨부파일 -->
+    {% if post.attachment %}
+      <div class="mt-4">
+        <label class="form-label fw-bold">첨부파일:</label>
+        <a href="{{ post.attachment.url }}" class="btn btn-outline-primary ms-2" download>
+          {{ post.attachment.name }}
+        </a>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="card-footer text-end">
+    <a href="/board/" class="btn btn-secondary">목록으로</a>
+    <a href="/board/{{ post.id }}/edit" class="btn btn-warning">수정</a>
+    <form method="post" action="/board/{{ post.id }}/delete/" class="d-inline">
+      {% csrf_token %}    
+      <button type="submit" class="btn btn-danger">삭제</button>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

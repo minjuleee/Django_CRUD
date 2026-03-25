@@ -1,0 +1,8 @@
+SECRET_KEY=django-insecure-uax20+al!dk1cq7$xivco#5#plwfvg(2+c0qnn$zt+!iz*grh^
+ALLOWED_HOSTS=localhost 127.0.0.1
+
+DB_NAME=db
+DB_USER=root
+DB_PASSWORD=1234
+DB_HOST=db
+DB_PORT=3306

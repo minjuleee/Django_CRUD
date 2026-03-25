@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <h1>게시글 목록</h1>
+
+  {% comment %} 첫번째 게시글 {% endcomment %}
+  <div>
+    {% for post in posts %}
+      <h2>{{ post.title|truncatechars:20 }}</h2>
+      <p>{{ post.content|truncatechars:50 }}</p>
+      <p>{{ post.content|truncatewords:4 }}</p>
+      <ul>
+        <li>작성자 : {{ post.author|upper }}</li> 
+        <li>날짜 : {{ post.created_at|date:"Y.m.d" }}</li>
+        <li>공지 : {{ post.is_notice|yesno:"예, 아니오"}}</li>
+      </ul>
+    {% endfor %}
+  </div>
+  
+</body>
+</html>
